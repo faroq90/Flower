@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گوڵستان | Golestan Flowers - Erbil</title>
+  <style>
+    :root {
+      --bg: #fffdfb;
+      --surface: rgba(255, 255, 255, 0.90);
+      --accent: #d86b86;
+      --accent-dark: #b94c68;
+      --green: #2d5a43;
+      --border: #f5c6ce;
+      --text: #2a2426;
+      --muted: #6c5f63;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(216, 107, 134, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Fixed Rose Background visible behind scroll */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600") center/cover no-repeat;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 253, 251, 0.72) 0%,
+        rgba(255, 246, 248, 0.62) 50%,
+        rgba(255, 253, 251, 0.78) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 251, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(45, 90, 67, 0.78), rgba(216, 107, 134, 0.66)),
+                  url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400") center/cover no-repeat;
+      border-radius: 24px;
+      padding: 64px 28px;
+      text-align: center;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-box h1 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .hero-box p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      opacity: 0.96;
+    }
+
+    .order-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .order-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1120px;
+      margin: 56px auto;
+      padding: 0 18px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+      background: rgba(255, 253, 251, 0.76);
+      backdrop-filter: blur(4px);
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 198, 206, 0.65);
+    }
+
+    .section-title h2 {
+      font-size: 1.85rem;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Cards Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 8px;
+    }
+
+    .card-body h3 {
+      font-size: 1.18rem;
+      color: var(--green);
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex-grow: 1;
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 4px 0 8px;
+    }
+
+    .card-body button {
+      width: 100%;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .card-body button:hover {
+      background: #1f4130;
+    }
+
+    /* About */
+    .about {
+      max-width: 1120px;
+      margin: 56px auto;
+      padding: 28px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      align-items: center;
+      background: rgba(255, 246, 248, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+
+    .about img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .about-text h2 {
+      font-size: 1.75rem;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .about-text p {
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    /* Custom Order Form */
+    .form-box {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--surface);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: rgba(255, 253, 251, 0.95);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(45, 90, 67, 0.94);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      text-align: center;
+      padding: 36px 18px;
+      margin-top: 64px;
+    }
+
+    footer h2 {
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      opacity: 0.95;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="brand">🌷 <span data-i18n="brand">گوڵستان</span></a>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navigation">
+      <a href="#products" data-i18n="nav_products">بەرهەمەکان</a>
+      <a href="#services" data-i18n="nav_about">دەربارەی ئێمە</a>
+      <a href="#gallery" data-i18n="nav_gallery">گالەری</a>
+      <a href="#custom-order" data-i18n="nav_order">داواکاری</a>
+      <a href="#contact" data-i18n="nav_contact">پەیوەندی</a>
+    </nav>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('ckb')">کوردی</button>
+      <button class="lang-btn" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" onclick="setLang('ar')">العربية</button>
+      <button class="lang-btn" onclick="setLang('en')">English</button>
+      <button class="lang-btn" onclick="setLang('tr')">Türkçe</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-box">
+    <h1 data-i18n="hero_title">جوانی سروشت، دیارییەک لە ئێمەوە بۆ ئێوە</h1>
+    <p data-i18n="hero_desc">جوانترین گوڵی سروشتی، باقەگوڵی تایبەت و ڕازاندنەوەی بۆنەکان لە هەولێر.</p>
+    <a href="#products" class="order-btn" data-i18n="hero_btn">بینینی بەرهەمەکان</a>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-title">
+    <h2 data-i18n="sec_products_title">خزمەتگوزاری و بەرهەمەکان</h2>
+    <p data-i18n="sec_products_sub">بۆ داواکاری ڕاستەوخۆ لە واتساپ کلیک لەسەر دوگمەی هەر بەشێک بکە</p>
+  </div>
+
+  <div class="products">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=700" alt="Bouquet">
+      <div class="card-body">
+        <h3 data-i18n="p1_title">باقەگوڵی سروشتی لوکس</h3>
+        <p data-i18n="p1_desc">دیزاینی تایبەت بۆ ڕۆژی لەدایکبوون و دیاری ڕۆمانسی</p>
+        <div class="price" data-i18n="p1_price">داواکاری تایبەت</div>
+        <button onclick="orderByKey('p1_title')" data-i18n="btn_consult">ڕاوێژکاری و داواکاری</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700" alt="Rose Box">
+      <div class="card-body">
+        <h3 data-i18n="p2_title">بۆکسی گوڵ و دیاری</h3>
+        <p data-i18n="p2_desc">کۆمەڵەی گوڵی تازە لە بۆکسی شیکدا</p>
+        <div class="price" data-i18n="p2_price">داواکاری تایبەت</div>
+        <button onclick="orderByKey('p2_title')" data-i18n="btn_consult">ڕاوێژکاری و داواکاری</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=700" alt="Special Decoration">
+      <div class="card-body">
+        <h3 data-i18n="p3_title">ڕازاندنەوە و گوڵڕازاندنەوەی تایبەت</h3>
+        <p data-i18n="p3_desc">نموونەی کارەکانی گوڵڕازاندنەوە و چنینی بۆنەکان</p>
+        <div class="price" data-i18n="p3_price">داواکاری تایبەت</div>
+        <button onclick="orderByKey('p3_title')" data-i18n="btn_consult">ڕاوێژکاری و داواکاری</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="services">
+  <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?w=900" alt="About Golestan">
+  <div class="about-text">
+    <h2 data-i18n="about_title">دەربارەی فرۆشگای گوڵستان</h2>
+    <p data-i18n="about_desc">
+      گوڵستان کۆمەڵێک لە جوانترین گوڵە سروشتییەکان بۆ بۆنە جیاوازەکان پێشکەش دەکات. ئامانجمان دروستکردنی ساتە جوان و لەبیرنەکراوەکانە بە بەکارهێنانی هونەری گوڵڕازاندنەوە.
+    </p>
+    <a href="#contact" class="order-btn" data-i18n="btn_contact">پەیوەندی بە ئێمە</a>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section-title">
+    <h2 data-i18n="gallery_title">گالەری گوڵستان</h2>
+    <p data-i18n="gallery_sub">جوانی لە چوارچێوەی گوڵەکاندا ببینە</p>
+  </div>
+  <div class="products">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=700" alt="Gallery 1">
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700" alt="Gallery 2">
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=700" alt="Gallery 3">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="custom-order">
+  <div class="section-title">
+    <h2 data-i18n="form_title">فۆڕمی داواکاری تایبەت</h2>
+    <p data-i18n="form_sub">زانیارییەکان پڕ بکەرەوە و ڕاستەوخۆ بینێرە بۆ واتساپ</p>
+  </div>
+  <form class="form-box" onsubmit="submitCustomOrder(event)">
+    <div class="form-group">
+      <label data-i18n="lbl_name">ناوی تەواو</label>
+      <input type="text" id="custName" required />
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_service">جۆری خزمەتگوزاری</label>
+      <select id="custService">
+        <option value="p1" data-i18n="p1_title">باقەگوڵی سروشتی لوکس</option>
+        <option value="p2" data-i18n="p2_title">بۆکسی گوڵ و دیاری</option>
+        <option value="p3" data-i18n="p3_title">ڕازاندنەوە و گوڵڕازاندنەوەی تایبەت</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_notes">تێبینی (ڕەنگ، کات، ناونیشان)</label>
+      <textarea id="custNotes" rows="3"></textarea>
+    </div>
+    <button type="submit" class="order-btn" style="width:100%" data-i18n="btn_send_wa">ناردن بۆ واتساپ</button>
+  </form>
+</section>
+
+<footer id="contact">
+  <h2>🌷 <span data-i18n="brand">گوڵستان</span></h2>
+  <p data-i18n="footer_slogan">جوانی سروشت، دیارییەک لە ئێمەوە بۆ ئێوە</p>
+  <p>
+    <span data-i18n="footer_phone">ژمارەی پەیوەندی:</span>
+    <a href="tel:07504340441">07504340441</a>
+    —
+    <a href="https://wa.me/9647504340441" target="_blank" rel="noopener">WhatsApp</a>
+  </p>
+  <p data-i18n="footer_copy">هەموو مافەکان پارێزراون بۆ فرۆشگای گوڵستان.</p>
+</footer>
+
+<script>
+  const WHATSAPP_PHONE = '9647504340441';
+  let currentLang = 'ckb';
+
+  const translations = {
+    ckb: {
+      dir: 'rtl',
+      brand: 'گوڵستان',
+      nav_products: 'بەرهەمەکان',
+      nav_about: 'دەربارەی ئێمە',
+      nav_gallery: 'گالەری',
+      nav_order: 'داواکاری',
+      nav_contact: 'پەیوەندی',
+      hero_title: 'جوانی سروشت، دیارییەک لە ئێمەوە بۆ ئێوە',
+      hero_desc: 'جوانترین گوڵی سروشتی، باقەگوڵی تایبەت و ڕازاندنەوەی بۆنەکان لە هەولێر.',
+      hero_btn: 'بینینی بەرهەمەکان',
+      sec_products_title: 'خزمەتگوزاری و بەرهەمەکان',
+      sec_products_sub: 'بۆ داواکاری ڕاستەوخۆ لە واتساپ کلیک لەسەر دوگمەی هەر بەشێک بکە',
+      p1_title: 'باقەگوڵی سروشتی لوکس',
+      p1_desc: 'دیزاینی تایبەت بۆ ڕۆژی لەدایکبوون و دیاری ڕۆمانسی',
+      p1_price: 'داواکاری تایبەت',
+      p2_title: 'بۆکسی گوڵ و دیاری',
+      p2_desc: 'کۆمەڵەی گوڵی تازە لە بۆکسی شیکدا',
+      p2_price: 'داواکاری تایبەت',
+      p3_title: 'ڕازاندنەوە و گوڵڕازاندنەوەی تایبەت',
+      p3_desc: 'نموونەی کارەکانی گوڵڕازاندنەوە و چنینی بۆنەکان',
+      p3_price: 'داواکاری تایبەت',
+      btn_consult: 'ڕاوێژکاری و داواکاری',
+      about_title: 'دەربارەی فرۆشگای گوڵستان',
+      about_desc: 'گوڵستان کۆمەڵێک لە جوانترین گوڵە سروشتییەکان بۆ بۆنە جیاوازەکان پێشکەش دەکات. ئامانجمان دروستکردنی ساتە جوان و لەبیرنەکراوەکانە بە بەکارهێنانی هونەری گوڵڕازاندنەوە.',
+      btn_contact: 'پەیوەندی بە ئێمە',
+      gallery_title: 'گالەری گوڵستان',
+      gallery_sub: 'جوانی لە چوارچێوەی گوڵەکاندا ببینە',
+      form_title: 'فۆڕمی داواکاری تایبەت',
+      form_sub: 'زانیارییەکان پڕ بکەرەوە و ڕاستەوخۆ بینێرە بۆ واتساپ',
+      lbl_name: 'ناوی تەواو',
+      lbl_service: 'جۆری خزمەتگوزاری',
+      lbl_notes: 'تێبینی (ڕەنگ، کات، ناونیشان)',
+      btn_send_wa: 'ناردن بۆ واتساپ',
+      footer_slogan: 'جوانی سروشت، دیارییەک لە ئێمەوە بۆ ئێوە',
+      footer_phone: 'ژمارەی پەیوەندی:',
+      footer_copy: 'هەموو مافەکان پارێزراون بۆ فرۆشگای گوڵستان.',
+      wa_prefix: 'سڵاو، بۆ داواکاری '
+    },
+    fa: {
+      dir: 'rtl',
+      brand: 'گلستان',
+      nav_products: 'محصولات',
+      nav_about: 'درباره ما',
+      nav_gallery: 'گالری',
+      nav_order: 'سفارش',
+      nav_contact: 'تماس',
+      hero_title: 'زیبایی طبیعت، هدیه‌ای از طرف ما به شما',
+      hero_desc: 'زیباترین گل‌های طبیعی، دسته‌گل‌های خاص و گل‌آرایی مجالس در اربیل.',
+      hero_btn: 'مشاهده محصولات',
+      sec_products_title: 'خدمات و محصولات',
+      sec_products_sub: 'برای سفارش مستقیم در واتساپ روی دکمه هر مورد بزنید',
+      p1_title: 'دسته‌گل طبیعی لوکس',
+      p1_desc: 'طراحی ویژه برای تولد و هدایای عاشقانه',
+      p1_price: 'سفارش اختصاصی',
+      p2_title: 'باکس گل و هدیه',
+      p2_desc: 'چیدمان گل‌های تازه در باکس‌های شیک',
+      p2_price: 'سفارش اختصاصی',
+      p3_title: 'تزئین و گل‌آرایی ویژه',
+      p3_desc: 'نمونه کارهای گل‌آرایی و چیدمان',
+      p3_price: 'سفارش اختصاصی',
+      btn_consult: 'مشاوره سفارش',
+      about_title: 'درباره فروشگاه گلستان',
+      about_desc: 'گلستان مجموعه‌ای از زیباترین گل‌های طبیعی را برای مناسبت‌های مختلف ارائه می‌کند. هدف ما ایجاد لحظاتی زیبا و به‌یادماندنی با استفاده از هنر گل‌آرایی است.',
+      btn_contact: 'ارتباط با ما',
+      gallery_title: 'گالری گلستان',
+      gallery_sub: 'زیبایی را در قاب گل‌ها ببینید',
+      form_title: 'فرم سفارش اختصاصی',
+      form_sub: 'اطلاعات را وارد کنید و مستقیم در واتساپ ارسال نمایید',
+      lbl_name: 'نام کامل',
+      lbl_service: 'نوع سفارش',
+      lbl_notes: 'توضیحات (رنگ، زمان، آدرس)',
+      btn_send_wa: 'ارسال به واتساپ',
+      footer_slogan: 'زیبایی طبیعت، هدیه‌ای از طرف ما به شما',
+      footer_phone: 'تلفن تماس:',
+      footer_copy: 'تمام حقوق برای فروشگاه گلستان محفوظ است.',
+      wa_prefix: 'سلام، برای سفارش '
+    },
+    ar: {
+      dir: 'rtl',
+      brand: 'كلستان',
+      nav_products: 'المنتجات',
+      nav_about: 'من نحن',
+      nav_gallery: 'المعرض',
+      nav_order: 'طلب',
+      nav_contact: 'اتصل بنا',
+      hero_title: 'جمال الطبيعة، هدية منّا إليكم',
+      hero_desc: 'أجمل الزهور الطبيعية وباقات الورود الفاخرة وتنسيق المناسبات في أربيل.',
+      hero_btn: 'تصفح المنتجات',
+      sec_products_title: 'الخدمات والمنتجات',
+      sec_products_sub: 'للطلب المباشر عبر واتساب اضغط على الزر أسفل كل خدمة',
+      p1_title: 'باقة زهور طبيعية فاخرة',
+      p1_desc: 'تصميم خاص لأعياد الميلاد والهدايا الرومانسية',
+      p1_price: 'طلب خاص',
+      p2_title: 'صندوق ورود وهدايا',
+      p2_desc: 'مجموعة زهور طازجة في صناديق أنيقة',
+      p2_price: 'طلب خاص',
+      p3_title: 'تنسيق وتزيين زهور خاص',
+      p3_desc: 'نماذج من أعمال تنسيق وتجهيز المناسبات',
+      p3_price: 'طلب خاص',
+      btn_consult: 'استشارة وطلب',
+      about_title: 'عن متجر كلستان',
+      about_desc: 'يقدم متجر كلستان مجموعة من أجمل الزهور الطبيعية لمختلف المناسبات. هدفنا هو صنع لحظات جميلة لا تُنسى من خلال فن تنسيق الزهور.',
+      btn_contact: 'تواصل معنا',
+      gallery_title: 'معرض كلستان',
+      gallery_sub: 'شاهد الجمال في إطار الزهور',
+      form_title: 'نموذج الطلب الخاص',
+      form_sub: 'املأ البيانات وأرسلها مباشرة عبر واتساب',
+      lbl_name: 'الاسم الكامل',
+      lbl_service: 'نوع الخدمة',
+      lbl_notes: 'ملاحظات (اللون، الوقت، العنوان)',
+      btn_send_wa: 'إرسال عبر واتساب',
+      footer_slogan: 'جمال الطبيعة، هدية منّا إليكم',
+      footer_phone: 'هاتف التواصل:',
+      footer_copy: 'جميع الحقوق محفوظة لمتجر كلستان.',
+      wa_prefix: 'مرحباً، أود الاستفسار عن طلب '
+    },
+    en: {
+      dir: 'ltr',
+      brand: 'Golestan',
+      nav_products: 'Products',
+      nav_about: 'About',
+      nav_gallery: 'Gallery',
+      nav_order: 'Order',
+      nav_contact: 'Contact',
+      hero_title: 'Nature’s Beauty, Our Gift to You',
+      hero_desc: 'Finest fresh flowers, luxury bouquets, and event floral design in Erbil.',
+      hero_btn: 'View Collection',
+      sec_products_title: 'Services & Collection',
+      sec_products_sub: 'Tap any button below to inquire directly on WhatsApp',
+      p1_title: 'Luxury Fresh Bouquet',
+      p1_desc: 'Custom arrangements for birthdays and romantic gifts',
+      p1_price: 'Custom Order',
+      p2_title: 'Flower & Gift Box',
+      p2_desc: 'Fresh blooms arranged in elegant signature boxes',
+      p2_price: 'Custom Order',
+      p3_title: 'Special Event Decoration',
+      p3_desc: 'Bespoke floral styling and event arrangements',
+      p3_price: 'Custom Order',
+      btn_consult: 'Inquire & Order',
+      about_title: 'About Golestan Flowers',
+      about_desc: 'Golestan offers a curated selection of natural flowers for every occasion. Our goal is to create unforgettable moments through the art of floral design.',
+      btn_contact: 'Contact Us',
+      gallery_title: 'Golestan Gallery',
+      gallery_sub: 'See beauty framed in flowers',
+      form_title: 'Custom Order Form',
+      form_sub: 'Fill out the details and send directly via WhatsApp',
+      lbl_name: 'Full Name',
+      lbl_service: 'Service Type',
+      lbl_notes: 'Notes (color, time, address)',
+      btn_send_wa: 'Send via WhatsApp',
+      footer_slogan: 'Nature’s Beauty, Our Gift to You',
+      footer_phone: 'Phone:',
+      footer_copy: 'All rights reserved for Golestan Flowers.',
+      wa_prefix: 'Hello, I would like to inquire about: '
+    },
+    tr: {
+      dir: 'ltr',
+      brand: 'Golestan',
+      nav_products: 'Ürünler',
+      nav_about: 'Hakkımızda',
+      nav_gallery: 'Galeri',
+      nav_order: 'Sipariş',
+      nav_contact: 'İletişim',
+      hero_title: 'Doğanın Güzelliği, Bizden Size Hediye',
+      hero_desc: 'Erbil’de en taze çiçekler, lüks buketler ve özel etkinlik çiçek tasarımı.',
+      hero_btn: 'Ürünleri İncele',
+      sec_products_title: 'Hizmetler ve Ürünler',
+      sec_products_sub: 'WhatsApp üzerinden doğrudan sipariş için butona tıklayın',
+      p1_title: 'Lüks Doğal Çiçek Buketi',
+      p1_desc: 'Doğum günleri ve romantik hediyeler için özel tasarım',
+      p1_price: 'Özel Sipariş',
+      p2_title: 'Çiçek ve Hediye Kutusu',
+      p2_desc: 'Şık kutularda taze çiçek aranjmanı',
+      p2_price: 'Özel Sipariş',
+      p3_title: 'Özel Çiçek Süsleme ve Aranjman',
+      p3_desc: 'Etkinlik ve davetler için özel çiçek düzenlemeleri',
+      p3_price: 'Özel Sipariş',
+      btn_consult: 'Sipariş Danışmanlığı',
+      about_title: 'Golestan Çiçekçilik Hakkında',
+      about_desc: 'Golestan, farklı özel günler için en güzel doğal çiçekleri sunar. Amacımız çiçek tasarım sanatıyla unutulmaz anlar yaratmaktır.',
+      btn_contact: 'Bize Ulaşın',
+      gallery_title: 'Golestan Galeri',
+      gallery_sub: 'Güzelliği çiçeklerin çerçevesinde görün',
+      form_title: 'Özel Sipariş Formu',
+      form_sub: 'Bilgileri doldurun ve doğrudan WhatsApp’a gönderin',
+      lbl_name: 'Ad Soyad',
+      lbl_service: 'Hizmet Türü',
+      lbl_notes: 'Notlar (renk, saat, adres)',
+      btn_send_wa: 'WhatsApp ile Gönder',
+      footer_slogan: 'Doğanın Güzelliği, Bizden Size Hediye',
+      footer_phone: 'Telefon:',
+      footer_copy: 'Golestan Çiçekçilik için tüm hakları saklıdır.',
+      wa_prefix: 'Merhaba, şu sipariş hakkında bilgi almak istiyorum: '
+    }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    const t = translations[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) el.textContent = t[key];
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('onclick').includes("'" + lang + "'"));
+    });
+  }
+
+  function toggleMenu() {
+    document.getElementById('navigation').classList.toggle('show');
+  }
+
+  function orderByKey(key) {
+    const t = translations[currentLang];
+    const message = t.wa_prefix + t[key];
+    window.open('https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(message), '_blank');
+  }
+
+  function submitCustomOrder(e) {
+    e.preventDefault();
+    const t = translations[currentLang];
+    const name = document.getElementById('custName').value.trim();
+    const svcKey = document.getElementById('custService').value + '_title';
+    const notes = document.getElementById('custNotes').value.trim();
+    const message = `${t.wa_prefix}${t[svcKey]}\n${t.lbl_name}: ${name}\n${t.lbl_notes}: ${notes}`;
+    window.open('https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(message), '_blank');
+  }
+</script>
+
+</body>
+</html>
